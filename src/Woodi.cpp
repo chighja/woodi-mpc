@@ -1,4 +1,4 @@
-// Cumulus.cpp - a Solina-style string ensemble for the MPC, by BIG1990 (original design, not an emulation).
+// Woodi.cpp - a Solina-style string ensemble for the MPC, by BIG1990 (original design, not an emulation).
 //
 // SPDX-License-Identifier: MIT
 //
@@ -108,7 +108,7 @@ const char* const kSecName[kSections] = {"Contrabass", "Cello", "Viola", "Violin
 
 } // namespace
 
-class Cumulus : public mpc::Plugin
+class Woodi : public mpc::Plugin
 {
 public:
     enum Params
@@ -135,9 +135,9 @@ public:
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo i;
-        i.name = "Cumulus";
+        i.name = "Woodi";
         i.vendor = "BIG1990";
-        i.uniqueId = MPC_FOURCC('B', 'C', 'u', 'M');   // must match "uid" in plugin.json
+        i.uniqueId = MPC_FOURCC('B', 'W', 'o', 'D');   // must match "uid" in plugin.json
         i.version = 1000;
         i.isInstrument = true;
         i.numInputs = 0;
@@ -145,7 +145,7 @@ public:
         return i;
     }
 
-    Cumulus() : mpc::Plugin(makeInfo())
+    Woodi() : mpc::Plugin(makeInfo())
     {
         for (int i = 0; i < kNumVoices; ++i) voices_[i].rng = 0x9E3779B9u * (uint32_t)(i + 1);
         using namespace mpc;
@@ -205,7 +205,7 @@ public:
         addParam(choiceParam("flavmode","Flavour", {"Off", "Radio", "Phone", "Tape"}, 0));
         addParam(floatParam("flavamt", "Flavour Amount", 0.0f, 100.0f, 50.0f, "%", 0));
 
-        if (numParams() != kNumParams) mpc::log("Cumulus: parameter count mismatch (%d vs %d)", numParams(), (int)kNumParams);
+        if (numParams() != kNumParams) mpc::log("Woodi: parameter count mismatch (%d vs %d)", numParams(), (int)kNumParams);
 
         auto program = [this](const char* name, std::initializer_list<std::pair<int, float>> overrides)
         {
@@ -508,4 +508,4 @@ private:
     uint32_t counter_ = 0, nz_ = 12345u;
 };
 
-MPC_PLUGIN_ENTRY(Cumulus)
+MPC_PLUGIN_ENTRY(Woodi)

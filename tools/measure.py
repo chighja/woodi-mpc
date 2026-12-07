@@ -1,14 +1,14 @@
 import subprocess, numpy as np, json, os, sys, re
-SO="/home/claude/mpc-plugin-builder-sdk/plugins/Cumulus/build/native/cumulus.so"; SR=44100
+SO="/home/claude/mpc-plugin-builder-sdk/plugins/Woodi/build/native/woodi.so"; SR=44100
 H="/home/claude/work/harness"
 VOLF="volumes.json"
-n=len(re.findall(r'^program\(', open("/home/claude/mpc-plugin-builder-sdk/plugins/Cumulus/src/presets.inc").read(), re.M))
+n=len(re.findall(r'^program\(', open("/home/claude/mpc-plugin-builder-sdk/plugins/Woodi/src/presets.inc").read(), re.M))
 vols=json.load(open(VOLF)) if os.path.exists(VOLF) else {}
 cur={}
-for ln in open("/home/claude/mpc-plugin-builder-sdk/plugins/Cumulus/src/presets.inc"):
+for ln in open("/home/claude/mpc-plugin-builder-sdk/plugins/Woodi/src/presets.inc"):
     m=re.match(r'program\("([^"]+)".*\{kVolume, (-?[\d.]+)f\}',ln)
     if m: cur[m.group(1)]=float(m.group(2))
-names=[re.match(r'program\("([^"]+)"',l).group(1) for l in open("/home/claude/mpc-plugin-builder-sdk/plugins/Cumulus/src/presets.inc") if l.startswith("program(")]
+names=[re.match(r'program\("([^"]+)"',l).group(1) for l in open("/home/claude/mpc-plugin-builder-sdk/plugins/Woodi/src/presets.inc") if l.startswith("program(")]
 db=lambda v:20*np.log10(max(v,1e-9))
 res={}
 notes=[43,55,60,64,67,72]

@@ -1,4 +1,4 @@
-# Cumulus (BIG1990)
+# Woodi (BIG1990)
 
 A Solina-style string ensemble for the Akai MPC. Original design: it is not an emulation or sample copy of any hardware. Dark panel, cream legends, six colour-coded section faders and walnut cheeks.
 
@@ -16,10 +16,10 @@ A Solina-style string ensemble for the Akai MPC. Original design: it is not an e
 Strings, layered and split sounds, brass, pads, vintage and lo-fi, cinematic and modern. Level-matched. Program Change or CC 3 selects a program.
 
 ## Install
-Copy the "BIG1990 - VST - Cumulus" folder into a "VST2 Plugins" folder on your MPC drive. MPC OS 3.10.1 or later with External plugins enabled (Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support). Instrument: does not run on the MPC Sample.
+Copy the "BIG1990 - VST - Woodi" folder into a "VST2 Plugins" folder on your MPC drive. MPC OS 3.10.1 or later with External plugins enabled (Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support). Instrument: does not run on the MPC Sample.
 
 ## Build
-Copy this folder to `plugins/Cumulus` in the MPC Plugin SDK and run `python3 tools/build.py plugins/Cumulus --target all`. `tools/gen_presets.py` writes `src/presets.inc`; `tools/make_cumulus_skin.py <params.json> <out dir>` writes the skin.
+Copy this folder to `plugins/Woodi` in the MPC Plugin SDK and run `python3 tools/build.py plugins/Woodi --target all`. `tools/gen_presets.py` writes `src/presets.inc`; `tools/make_woodi_skin.py <params.json> <out dir>` writes the skin.
 
 ## 1.0.0
 First release.

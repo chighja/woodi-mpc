@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Cumulus skin generator (MIT, BIG1990): a string-machine front panel for the MPC's 1280x628 plugin screen.
+"""Woodi skin generator (MIT, BIG1990): a string-machine front panel for the MPC's 1280x628 plugin screen.
 Draws the tab pictures, film strips and switch images, and writes TUI.json / Q-Links.json (the MPC "Plugin Skins" folder).
 
-    make_cumulus_skin.py <params.json> <out dir>"""
+    make_woodi_skin.py <params.json> <out dir>"""
 import json, os, sys, shutil
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -183,7 +183,7 @@ class Tab:
 
     def hdr(self):
         d = self.d
-        tracked(d, (CH + 30, 34), "CUMULUS", font(BOLD, 30), CREAM, 0.18, "l")
+        tracked(d, (CH + 30, 34), "WOODI", font(BOLD, 30), CREAM, 0.18, "l")
         tracked(d, (CH + 30, 62), "STRING  ENSEMBLE", font(MED, 11), DIM, 0.34, "l")
         d.line((CH + 30, 84, W - CH - 30, 84), fill=LINE, width=2)
         lg = Image.open(os.path.join(HERE, "big1990_logo.png")).convert("RGBA")
@@ -365,7 +365,7 @@ def build(params_json, out):
     for ti, t in enumerate(tabs):
         t.im.save(os.path.join(out, "_bg%d.png" % ti))
         parts = []
-        # decorate the tab picture with the wood cheeks and a Cumulus badge
+        # decorate the tab picture with the wood cheeks and a Woodi badge
         bgim = decorate(t.im.copy())
         bgim.save(os.path.join(out, "tab%d.png" % (ti + 1)))
         os.remove(os.path.join(out, "_bg%d.png" % ti))

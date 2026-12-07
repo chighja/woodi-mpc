@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Cumulus factory presets -> plugins/Cumulus/src/presets.inc (levels from volumes.json)."""
+"""Woodi factory presets -> plugins/Woodi/src/presets.inc (levels from volumes.json)."""
 import json, os, sys
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/mpc-plugin-builder-sdk/plugins/Cumulus/src/presets.inc"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/mpc-plugin-builder-sdk/plugins/Woodi/src/presets.inc"
 VOLF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "volumes.json")
 vols = json.load(open(VOLF)) if os.path.exists(VOLF) else {}
 SEC = ["0", "1", "2", "3", "4", "5"]           # bass cello viola violin trumpet horn
