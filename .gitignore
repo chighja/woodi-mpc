@@ -1,0 +1,8 @@
+build/
+dist/
+__pycache__/
+*.pyc
+*.raw
+skin-work/
+preview_tab*.png
+m.txt

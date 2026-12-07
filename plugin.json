@@ -1,0 +1,17 @@
+{
+  "name": "Cumulus",
+  "manufacturer": "BIG1990",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "BCuM",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/cumulus-arm32.so",
+  "file64": "VST/cumulus-arm64.so",
+  "description": "Cumulus: a Solina-style string ensemble. Divide-down saw and pulse voices in six sections (contrabass, cello, viola, violin, trumpet, horn), per-section filters, a three-tap Ensemble, Age, Formant, and a built-in effects rack.",
+  "author": "BIG1990",
+  "url": "",
+  "license": "MIT"
+}
