@@ -241,6 +241,10 @@ public:
         volume_.snap(dbToGain(get(kVolume)));
     }
 
+    // output level trim so this plugin sits level with the rest of the BIG1990 set (-0.6 dB)
+
+    float levelTrim() const override { return 0.93325f; }
+
     void process(mpc::ProcessContext& ctx) override
     {
         float* L = ctx.outputs[0];
